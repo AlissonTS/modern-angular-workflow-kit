@@ -4,10 +4,12 @@ export const catalogRoutes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    loadComponent: () => import('./catalog-search-page').then((page) => page.CatalogSearchPage),
+    loadComponent: () =>
+      import('./catalog-search-page.component').then((page) => page.CatalogSearchPageComponent),
   },
   {
     path: ':productId',
-    loadComponent: () => import('./product-edit-page').then((page) => page.ProductEditPage),
+    loadComponent: () =>
+      import('./product-edit-page.component').then((page) => page.ProductEditPageComponent),
   },
 ];

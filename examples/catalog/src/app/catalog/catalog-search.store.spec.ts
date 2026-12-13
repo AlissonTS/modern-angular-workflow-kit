@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { CatalogSearchStore } from './catalog-search-store';
+import { CatalogSearchStore } from './catalog-search.store';
 
 @Component({ template: '', providers: [CatalogSearchStore] })
 class StoreOwner {}

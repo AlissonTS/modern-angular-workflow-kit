@@ -18,8 +18,19 @@
 
 - Organize an Angular CLI app around business features. Colocate use-case-specific routes, pages, stores, and helpers. Let the app shell compose feature route trees through lazy imports. Expose a narrow public API when another feature needs a domain capability, and move a model or service into a domain data layer when real consumers share it.
 - Keep feature-specific UI with its feature. Shared UI takes inputs and emits events so consumers can use it independently of any feature store or client.
+- Start with a feature-local model, client, and store. When another use case genuinely shares one of them, give the shared capability a domain owner and expose it through the project's public entry point. Keep framework and infrastructure utilities in the project's shared technical area.
 - Identify one authority per piece of state. When a flow spans features, compose their public APIs from an owner above them or through an existing application boundary. Keep dependencies acyclic and use declared entry points to cross feature boundaries.
 - Use the target repo's boundary checks when available. An Angular CLI repo can opt into [Sheriff](https://github.com/sheriff-arch/sheriff) to enforce folder boundaries and public entry points through ESLint.
+
+## Catalog example
+
+The app shell lazy-loads the catalog route entry point. Search and editing live in the same feature with their components, state, data access, and tests. The result list receives products and emits a selection. The search page coordinates routing and supplies the store.
+
+![The app shell lazy-loads the catalog routes. The catalog feature colocates search, editing, the product model, the HTTP client, and behavior tests.](../images/architecture/catalog-structure.svg)
+
+For search, a form submission updates the query in the Router. The page reads that query, calls the store, and renders the store's read-only state. The store coordinates request cancellation and delegates HTTP to the feature client. The editor owns its working draft for the current product. This gives the URL, search results, and unsaved edits a clear owner. See the [testing standard](angular-testing.md) for ways to verify each boundary.
+
+![Search submission updates the URL. The page sends the active query to the store, the client handles HTTP, and the store returns read-only state to the page.](../images/architecture/catalog-data-flow.svg)
 
 ## Angular references
 

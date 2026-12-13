@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" role="img" aria-labelledby="title description">
+  <title id="title">How the Angular workflow kit fits together</title>
+  <desc id="description">An Angular request starts at AGENTS.md, which points to the engineering standards and task skills. The review skill applies the standards to a proposed change.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#516779" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="920" height="370" rx="20" fill="#f4f7fa"/>
+  <g font-family="Arial, sans-serif" fill="#142638">
+    <text x="36" y="46" font-size="28" font-weight="700">How the kit fits together</text>
+    <g fill="none" stroke="#516779" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M234 197H308"/>
+      <path d="M549 196H590V146H646"/>
+      <path d="M549 196H590V249H646"/>
+    </g>
+    <g stroke-width="1.5">
+      <rect x="36" y="147" width="198" height="100" rx="10" fill="#ffffff" stroke="#a8bac9"/>
+      <rect x="308" y="147" width="241" height="100" rx="10" fill="#dcefeb" stroke="#58988b"/>
+      <rect x="646" y="102" width="238" height="88" rx="10" fill="#ffffff" stroke="#a8bac9"/>
+      <rect x="646" y="205" width="238" height="88" rx="10" fill="#ffffff" stroke="#a8bac9"/>
+    </g>
+    <g font-size="21" font-weight="700">
+      <text x="55" y="187">Angular task</text>
+      <text x="328" y="187">AGENTS.md</text>
+      <text x="666" y="137">Standards</text>
+      <text x="666" y="240">Skills</text>
+    </g>
+    <g font-size="16" fill="#385063">
+      <text x="55" y="215">Build, test, review</text>
+      <text x="328" y="215">Project entry point</text>
+      <text x="666" y="162">Engineering conventions</text>
+      <text x="666" y="265">Task-specific workflows</text>
+      <text x="36" y="336">When reviewing code, the review skill applies the relevant standards to the change.</text>
+    </g>
+  </g>
+</svg>

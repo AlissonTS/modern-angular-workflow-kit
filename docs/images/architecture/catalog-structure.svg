@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 475" role="img" aria-labelledby="title description">
+  <title id="title">Catalog feature structure</title>
+  <desc id="description">The app shell lazy-loads the catalog routes. Inside the catalog feature, search uses a page, result list, and store. Editing uses an edit page and editor. The product model, HTTP client, and behavior tests are colocated with the feature.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#516779" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="960" height="475" rx="20" fill="#f4f7fa"/>
+  <g font-family="Arial, sans-serif" fill="#142638">
+    <text x="36" y="46" font-size="28" font-weight="700">Catalog feature structure</text>
+    <rect x="265" y="78" width="659" height="361" rx="14" fill="#e6f3ef" stroke="#7baa9f" stroke-width="1.5"/>
+    <rect x="36" y="118" width="160" height="88" rx="10" fill="#ffffff" stroke="#a8bac9" stroke-width="1.5"/>
+    <path d="M196 158H292" fill="none" stroke="#516779" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <text x="56" y="152" font-size="21" font-weight="700">App shell</text>
+    <text x="56" y="179" font-family="monospace" font-size="16" fill="#385063">app.routes.ts</text>
+    <text x="292" y="112" font-size="21" font-weight="700">Catalog feature</text>
+    <rect x="292" y="129" width="604" height="54" rx="8" fill="#ffffff" stroke="#a8bac9"/>
+    <text x="309" y="161" font-family="monospace" font-size="16">catalog.routes.ts</text>
+    <text x="630" y="161" font-size="16" fill="#385063">Lazy route entry point</text>
+
+    <g fill="#ffffff" stroke="#a8bac9">
+      <rect x="292" y="202" width="294" height="134" rx="8"/>
+      <rect x="602" y="202" width="294" height="134" rx="8"/>
+      <rect x="292" y="352" width="604" height="62" rx="8"/>
+    </g>
+    <g font-size="19" font-weight="700">
+      <text x="309" y="232">Search</text>
+      <text x="619" y="232">Editing</text>
+      <text x="309" y="389">Feature-local support</text>
+    </g>
+    <g font-size="16" fill="#385063">
+      <text x="309" y="260">Search page and result list</text>
+      <text x="309" y="286">Page-provided search store</text>
+      <text x="309" y="312">Store lifetime tied to the page</text>
+      <text x="619" y="260">Edit page and product editor</text>
+      <text x="619" y="286">Draft for the current product</text>
+      <text x="522" y="389">Product model, HTTP client, tests</text>
+    </g>
+  </g>
+</svg>

@@ -1,13 +1,19 @@
 # Modern Angular workflow kit
 
-This kit combines seven workflow skills with six official skills for Angular, Spartan, AG Grid, and Playwright. It uses Angular CLI conventions and plain Angular signals, with injectable services for coordinated feature state. The catalog is the Angular 22.3 reference. In each target repo, check the affected package's resolved versions, conventions, forms API, and test runner before choosing an approach.
+This kit combines seven workflow skills with six official skills for Angular, Spartan, AG Grid, and Playwright. It uses the Angular CLI with role-suffixed filenames and plain Angular signals, with injectable services for coordinated feature state. The catalog is the Angular 22.3 reference. In each target repo, check the affected package's resolved versions, conventions, forms API, and test runner before choosing an approach.
 
 ## Add it to a repo
 
 1. Copy the 13 complete folders from [.agents/skills](.agents/skills/) into your repo's `.agents/skills/`, including bundled references and licenses. If a folder already exists, compare it with the kit copy and keep the project-specific changes you need.
-2. Copy [the state and architecture standard](docs/standards/angular-state-and-architecture.md) and [the feature development standard](docs/standards/angular-feature-development.md) to your repo's `docs/standards/`. Compare and merge any same-name files before copying.
+2. Copy [the standards](docs/standards/) and [documentation images](docs/images/) to your repo's `docs/`, preserving both directory names so the diagram links work. Compare and merge any same-name files before copying.
 3. For a repo without an agent entry point, copy [AGENTS.md](AGENTS.md) to the repo root. If one exists, merge the skill table and standards links into it. Preserve the target repo's conventions, instruction order, and any existing reference to `AGENTS.local.md`. Use the project instructions and the kit standards for project decisions, and use the official skills for version-specific APIs and tooling.
 4. Open Codex from the target repo and use `/skills` or type a skill name with `$`. Restart Codex if the skills list needs a refresh. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+
+## How the kit fits together
+
+![AGENTS.md routes a request to the applicable standards and task skills. The review skill checks changes against those standards.](docs/images/workflow/kit-workflow.svg)
+
+Components use colocated TypeScript, HTML, and SCSS by default. Tailwind-only components keep their separate HTML and can omit SCSS. [Naming and component files](docs/standards/angular-feature-development.md#naming-and-component-files)
 
 ## Try the skills
 
@@ -19,7 +25,7 @@ This kit combines seven workflow skills with six official skills for Angular, Sp
 | `$angular-feature-routing` | Lazy-load catalog search and product editing. Make the search query shareable and check what happens when the product ID changes in place. |
 | `$angular-feature-forms` | Add a product name editor using this repo's forms setup. Keep the draft after a failed save and make retry safe. |
 | `$angular-feature-testing` | Add focused tests for overlapping searches and a failed product save with the runner already configured here. |
-| `$angular-feature-review` | Review my catalog diff for state ownership, routing, forms, and test gaps. Report blockers first with file and line references. |
+| `$angular-feature-review` | Review my staged and unstaged catalog changes against the standards. Check component files, state ownership, accessibility, and test gaps. Report the most severe findings first with file and line references. |
 | `$angular-developer` | Check which Angular reactive read APIs are available and stable in this package. |
 | `$angular-new-app` | Scaffold a new app with the Angular CLI. |
 | `$spartan` | Build an editor using the project's Spartan Field and Input components and its existing forms API. |

@@ -7,4 +7,4 @@ import { RouterOutlet } from '@angular/router';
   template: '<main><router-outlet /></main>',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App {}
+export class AppComponent {}

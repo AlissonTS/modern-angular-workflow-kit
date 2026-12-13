@@ -5,7 +5,7 @@ description: Implement or refactor Angular form drafts, validation, and submissi
 
 # Angular feature forms
 
-Read the repo instructions and the [feature development standard](../../../docs/standards/angular-feature-development.md). Check resolved `@angular/forms` and nearby forms and tests. Continue the existing forms API for an existing flow. For new work, prefer an adopted Signal Forms API where its required exports and stability fit the installed version, or use typed Reactive Forms.
+Read the repo instructions and the [feature development](../../../docs/standards/angular-feature-development.md) and [testing](../../../docs/standards/angular-testing.md) standards. Check resolved `@angular/forms` and nearby forms and tests. Continue the existing forms API for an existing flow. For new work, prefer an adopted Signal Forms API where its required exports and stability fit the installed version, or use typed Reactive Forms.
 
 1. Define the inputs, initial value, submitted payload, and reset rules. Initialize a local draft from committed data. Handle a record identity change separately from background refresh and decide how a dirty draft should behave. Use a local writable model for Signal Forms or a typed group and controls for Reactive Forms.
 2. Add the validators required by the feature. Associate labels and errors with fields. Show errors after interaction or submit, and decide whether pending async validation blocks the write. Map server field errors when the API provides a contract for them. Keep temporary transport errors in submission feedback so the same valid draft remains eligible for retry.

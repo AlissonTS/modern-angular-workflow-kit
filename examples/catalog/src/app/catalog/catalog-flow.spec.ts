@@ -6,8 +6,8 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { filter, firstValueFrom } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { routes } from '../app.routes';
-import { CatalogSearchPage } from './catalog-search-page';
-import { ProductEditPage } from './product-edit-page';
+import { CatalogSearchPageComponent } from './catalog-search-page.component';
+import { ProductEditPageComponent } from './product-edit-page.component';
 
 describe('catalog routes and editing', () => {
   let http: HttpTestingController;
@@ -23,7 +23,10 @@ describe('catalog routes and editing', () => {
 
   it('loads a deep-linked query and reacts to a query change on the same page', async () => {
     const harness = await RouterTestingHarness.create();
-    const firstPage = await harness.navigateByUrl('/catalog?q=desk&view=list', CatalogSearchPage);
+    const firstPage = await harness.navigateByUrl(
+      '/catalog?q=desk&view=list',
+      CatalogSearchPageComponent,
+    );
     const oldRequest = http.expectOne('/api/products?q=desk');
 
     const search = field(harness, '#catalog-query');
@@ -49,16 +52,41 @@ describe('catalog routes and editing', () => {
     expect(router.url).toBe('/catalog/travel-mug?q=mug&view=list');
   });
 
+  it('shows a search failure and retries the query in the URL', async () => {
+    const harness = await RouterTestingHarness.create('/catalog?q=desk');
+    http.expectOne('/api/products?q=desk').flush(null, { status: 503, statusText: 'Unavailable' });
+    harness.detectChanges();
+
+    const page = harness.routeNativeElement!;
+    expect(page.querySelector('[role="alert"]')?.textContent).toContain('Could not load products');
+    const retry = page.querySelector<HTMLButtonElement>('button[type="button"]');
+    expect(retry?.textContent).toBe('Retry');
+    retry!.click();
+    http.expectOne('/api/products?q=desk').flush([{ id: 'desk-lamp', name: 'Desk lamp' }]);
+    harness.detectChanges();
+
+    expect(page.querySelector('[role="alert"]')).toBeNull();
+    expect(page.querySelector('[role="status"]')?.textContent).toContain('Results: 1');
+    expect(page.querySelector('catalog-result-list button')?.textContent).toContain('Edit Desk lamp');
+    expect(TestBed.inject(Router).url).toBe('/catalog?q=desk');
+  });
+
   it('starts a fresh editor when the route ID changes and cancels the previous write', async () => {
     const harness = await RouterTestingHarness.create();
-    const firstPage = await harness.navigateByUrl('/catalog/desk-lamp?q=desk', ProductEditPage);
+    const firstPage = await harness.navigateByUrl(
+      '/catalog/desk-lamp?q=desk',
+      ProductEditPageComponent,
+    );
     await loadProduct(harness, 'desk-lamp', 'Desk lamp');
 
     enter(field(harness, '#product-name'), 'Unsaved lamp');
     submitForm(harness);
     const pending = http.expectOne({ method: 'PUT', url: '/api/products/desk-lamp' });
 
-    const secondPage = await harness.navigateByUrl('/catalog/travel-mug?q=desk', ProductEditPage);
+    const secondPage = await harness.navigateByUrl(
+      '/catalog/travel-mug?q=desk',
+      ProductEditPageComponent,
+    );
     expect(secondPage).toBe(firstPage);
     expect(pending.cancelled).toBe(true);
     await loadProduct(harness, 'travel-mug', 'Travel mug');
