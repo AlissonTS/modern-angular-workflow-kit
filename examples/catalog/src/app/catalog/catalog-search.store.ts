@@ -1,8 +1,8 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, catchError, map, of, startWith, switchMap } from 'rxjs';
-import { CatalogClient } from './catalog-client';
-import { Product } from './catalog-product';
+import { CatalogClientService } from './catalog-client.service';
+import { Product } from './catalog-product.model';
 
 type SearchState =
   | { readonly kind: 'idle' }
@@ -12,7 +12,7 @@ type SearchState =
 
 @Injectable()
 export class CatalogSearchStore {
-  private readonly client = inject(CatalogClient);
+  private readonly client = inject(CatalogClientService);
   private readonly requests = new Subject<string>();
   private readonly current = signal<SearchState>({ kind: 'idle' });
 

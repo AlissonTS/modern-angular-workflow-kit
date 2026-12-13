@@ -11,52 +11,18 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormField, FormRoot, form, required, validate } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
-import { CatalogClient } from './catalog-client';
-import { ProductDraft } from './catalog-product';
+import { CatalogClientService } from './catalog-client.service';
+import { ProductDraft } from './catalog-product.model';
 
 @Component({
   selector: 'catalog-product-editor',
   imports: [FormField, FormRoot],
-  template: `
-    @if (product.hasValue()) {
-      <form [formRoot]="editorForm">
-        <fieldset [disabled]="editorForm().submitting()">
-          <label for="product-name">Product name</label>
-          <input
-            id="product-name"
-            [formField]="editorForm.name"
-            [attr.aria-invalid]="showNameError() ? 'true' : null"
-            [attr.aria-describedby]="showNameError() ? 'product-name-errors' : null"
-          />
-          @if (showNameError()) {
-            <ul id="product-name-errors">
-              @for (error of editorForm.name().errors(); track error.kind) {
-                <li>{{ error.message }}</li>
-              }
-            </ul>
-          }
-          <button type="submit">Save product</button>
-        </fieldset>
-        @if (editorForm().submitting()) {
-          <p role="status">Saving product…</p>
-        } @else if (saved()) {
-          <p role="status">Product saved.</p>
-        }
-        @if (saveError(); as message) {
-          <p role="alert">{{ message }}</p>
-        }
-      </form>
-    } @else if (product.error()) {
-      <p role="alert">Could not load the product.</p>
-      <button type="button" (click)="product.reload()">Retry</button>
-    } @else {
-      <p role="status">Loading product…</p>
-    }
-  `,
+  templateUrl: './product-editor.component.html',
+  styleUrl: './product-editor.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ProductEditor {
-  private readonly client = inject(CatalogClient);
+export class ProductEditorComponent {
+  private readonly client = inject(CatalogClientService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly savedName = signal<string | undefined>(undefined);
 

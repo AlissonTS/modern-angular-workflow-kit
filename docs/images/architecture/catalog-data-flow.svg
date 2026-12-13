@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 405" role="img" aria-labelledby="title description">
+  <title id="title">Catalog search data flow</title>
+  <desc id="description">Submitting the search form updates the query in the Router. The search page reads that query and calls its store. The store coordinates the request through the HTTP client and exposes read-only state back to the page to show loading, results, or an error.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#516779" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="state-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#247469" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="960" height="405" rx="20" fill="#f4f7fa"/>
+  <g font-family="Arial, sans-serif" fill="#142638">
+    <text x="36" y="46" font-size="28" font-weight="700">Catalog search data flow</text>
+    <path d="M811 143V102H560V143" fill="none" stroke="#247469" stroke-width="2" marker-end="url(#state-arrow)"/>
+    <text x="684" y="89" text-anchor="middle" font-size="16" font-weight="600" fill="#22685f">Read-only state drives the view</text>
+    <g fill="none" stroke="#516779" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M224 193H264"/>
+      <path d="M452 193H492"/>
+      <path d="M680 193H720"/>
+    </g>
+    <g fill="none" stroke="#516779" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)">
+      <path d="M811 243V286"/>
+      <path d="M720 327H680"/>
+    </g>
+    <g fill="#ffffff" stroke="#a8bac9" stroke-width="1.5">
+      <rect x="36" y="143" width="188" height="100" rx="10"/>
+      <rect x="264" y="143" width="188" height="100" rx="10"/>
+      <rect x="492" y="143" width="188" height="100" rx="10"/>
+      <rect x="720" y="143" width="204" height="100" rx="10" fill="#dcefeb" stroke="#58988b"/>
+      <rect x="720" y="286" width="204" height="82" rx="10"/>
+      <rect x="492" y="286" width="188" height="82" rx="10"/>
+    </g>
+    <g font-size="20" font-weight="700">
+      <text x="54" y="181">Search form</text>
+      <text x="282" y="181">Router URL</text>
+      <text x="510" y="181">Search page</text>
+      <text x="738" y="181">Search store</text>
+      <text x="738" y="319">HTTP client</text>
+      <text x="510" y="319">Products API</text>
+    </g>
+    <g font-size="16" fill="#385063">
+      <text x="54" y="211">Submit the draft</text>
+      <text x="282" y="211">Owns the query</text>
+      <text x="510" y="207">Calls the store</text>
+      <text x="510" y="228">Renders its state</text>
+      <text x="738" y="211">Latest query wins</text>
+      <text x="738" y="345">Sends the request</text>
+      <text x="510" y="345">Returns results</text>
+      <text x="36" y="327">Page renders loading, results, or an error.</text>
+    </g>
+  </g>
+</svg>

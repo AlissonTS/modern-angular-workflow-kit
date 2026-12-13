@@ -5,7 +5,7 @@ description: Add or refactor Angular routes, lazy loading, URL parameters, and r
 
 # Angular feature routing
 
-Read the repo instructions and the [feature development standard](../../../docs/standards/angular-feature-development.md). Inspect the resolved Router version, route tree, router configuration, provider locations, and nearby route tests.
+Read the repo instructions and the [feature development](../../../docs/standards/angular-feature-development.md) and [testing](../../../docs/standards/angular-testing.md) standards. Inspect the resolved Router version, route tree, router configuration, provider locations, and nearby route tests.
 
 1. Define the URL contract, including defaults and handling of missing or invalid values. Use `loadChildren` for a lazy route tree and `loadComponent` for a separately loaded page. Verify the lazy code is reached through dynamic imports and follow the existing route ordering.
 2. Prefer the URL for shareable search, selection, and filters. Normalize parameters at the route boundary. Use component input binding if configured and suitable, or observe path and query parameter maps. Use snapshots only when the value cannot change within that instance. Preserve unrelated query parameters when the feature is only updating its own keys.

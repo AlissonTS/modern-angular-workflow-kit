@@ -3,7 +3,8 @@
 Read the nearest repo instructions and inspect the affected workspace package, its resolved Angular and library versions, nearby files, and build or test configuration before choosing APIs. Follow the project's conventions and use the standards below where the project leaves a decision open. Use official skills for version-specific APIs and follow their Angular CLI commands in Angular CLI workspaces.
 
 - [State and architecture](docs/standards/angular-state-and-architecture.md) for state ownership, dependency direction, and async flows.
-- [Feature development](docs/standards/angular-feature-development.md) for components, routes, forms, Angular and Playwright tests, Spartan, Tailwind, and AG Grid.
+- [Feature development](docs/standards/angular-feature-development.md) for component files, templates, routes, forms, Spartan, Tailwind, and AG Grid.
+- [Testing](docs/standards/angular-testing.md) for Angular behavior tests and Playwright journeys.
 
 | Task | Skill |
 | --- | --- |
@@ -14,7 +15,7 @@ Read the nearest repo instructions and inspect the affected workspace package, i
 | Add or change a form and its save flow | [angular-feature-forms](.agents/skills/angular-feature-forms/SKILL.md) |
 | Choose a test level or write focused Angular behavior tests | [angular-feature-testing](.agents/skills/angular-feature-testing/SKILL.md) |
 | Debug a page in the browser or write, run, or maintain Playwright end-to-end tests | [playwright-cli](.agents/skills/playwright-cli/SKILL.md) |
-| Review a diff or audit an Angular feature | [angular-feature-review](.agents/skills/angular-feature-review/SKILL.md) |
+| Review an Angular PR, working-tree changes, or a feature against the standards | [angular-feature-review](.agents/skills/angular-feature-review/SKILL.md) |
 | Look up Angular APIs, CLI tooling, or framework guidance | [angular-developer](.agents/skills/angular-developer/SKILL.md) |
 | Scaffold a new Angular CLI application | [angular-new-app](.agents/skills/angular-new-app/SKILL.md) |
 | Add or customize Spartan components | [spartan](.agents/skills/spartan/SKILL.md) |

@@ -7,7 +7,7 @@ const products = new Map([
   ['travel-mug', { id: 'travel-mug', name: 'Travel mug' }],
 ]);
 
-export const demoCatalogBackend: HttpInterceptorFn = (request, next) => {
+export const demoCatalogBackendInterceptor: HttpInterceptorFn = (request, next) => {
   const collectionUrl = '/api/products';
   if (request.url !== collectionUrl && !request.url.startsWith(collectionUrl + '/')) {
     return next(request);

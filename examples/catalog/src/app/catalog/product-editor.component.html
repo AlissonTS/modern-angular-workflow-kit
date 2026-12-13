@@ -1,0 +1,34 @@
+@if (product.hasValue()) {
+  <form [formRoot]="editorForm">
+    <fieldset [disabled]="editorForm().submitting()">
+      <label for="product-name">Product name</label>
+      <input
+        id="product-name"
+        [formField]="editorForm.name"
+        [attr.aria-invalid]="showNameError() ? 'true' : null"
+        [attr.aria-describedby]="showNameError() ? 'product-name-errors' : null"
+      />
+      @if (showNameError()) {
+        <ul id="product-name-errors">
+          @for (error of editorForm.name().errors(); track error.kind) {
+            <li>{{ error.message }}</li>
+          }
+        </ul>
+      }
+      <button type="submit">Save product</button>
+    </fieldset>
+    @if (editorForm().submitting()) {
+      <p role="status">Saving product…</p>
+    } @else if (saved()) {
+      <p role="status">Product saved.</p>
+    }
+    @if (saveError(); as message) {
+      <p role="alert">{{ message }}</p>
+    }
+  </form>
+} @else if (product.error()) {
+  <p role="alert">Could not load the product.</p>
+  <button type="button" (click)="product.reload()">Retry</button>
+} @else {
+  <p role="status">Loading product…</p>
+}

@@ -1,0 +1,7 @@
+<p><a routerLink="/catalog" queryParamsHandling="preserve">Back to catalog</a></p>
+<h1>Edit product</h1>
+@if (productId(); as id) {
+  @for (editorId of [id]; track editorId) {
+    <catalog-product-editor [productId]="editorId" />
+  }
+}

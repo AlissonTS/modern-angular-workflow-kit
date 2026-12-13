@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { Product } from './catalog-product';
+import { Product } from './catalog-product.model';
 
 @Component({
   selector: 'catalog-result-list',
@@ -14,7 +14,7 @@ import { Product } from './catalog-product';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CatalogResultList {
+export class CatalogResultListComponent {
   readonly products = input.required<readonly Product[]>();
   readonly selected = output<string>();
 }
